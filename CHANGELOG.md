@@ -6,7 +6,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 
-## [Unreleased]
+## [2.0.1] - 2026-12-10
 
 ### Fixed
 - **`census_sync` no longer requires a primary identifier**: Syncs with no `field_mapping` marked `is_primary_identifier`, such as Google Ads Enhanced Conversion syncs, can be planned and applied again. Fivetran Activations decides whether the destination object needs one.
