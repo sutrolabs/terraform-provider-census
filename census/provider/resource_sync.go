@@ -539,8 +539,6 @@ func ResourceSync() *schema.Resource {
 			StateContext: schema.ImportStatePassthroughContext,
 		},
 
-		CustomizeDiff: validateSyncHasPrimaryIdentifier,
-
 		SchemaVersion: 2,
 		StateUpgraders: []schema.StateUpgrader{
 			{
@@ -612,37 +610,6 @@ func ResourceSyncStateUpgradeV1(ctx context.Context, rawState map[string]interfa
 
 	rawState["activation_id"] = sync.ActivationID
 	return rawState, nil
-}
-
-// validateSyncHasPrimaryIdentifier rejects a plan where field_mapping is
-// non-empty but none of its entries have is_primary_identifier set. The v2
-// API requires exactly one; catching this in Terraform gives a clear error
-// instead of an opaque API 400. A sync with no field_mapping at all (e.g.
-// field_behavior = "sync_all_properties") is left to the API to validate.
-func validateSyncHasPrimaryIdentifier(ctx context.Context, d *schema.ResourceDiff, meta interface{}) error {
-	mappings, _ := d.Get("field_mapping").([]interface{})
-	return validateFieldMappingsHavePrimaryIdentifier(mappings)
-}
-
-// validateFieldMappingsHavePrimaryIdentifier holds the actual check, split
-// out from validateSyncHasPrimaryIdentifier so it can be unit tested without
-// constructing a *schema.ResourceDiff.
-func validateFieldMappingsHavePrimaryIdentifier(mappings []interface{}) error {
-	if len(mappings) == 0 {
-		return nil
-	}
-
-	for _, m := range mappings {
-		mapping, ok := m.(map[string]interface{})
-		if !ok {
-			continue
-		}
-		if isPrimary, ok := mapping["is_primary_identifier"].(bool); ok && isPrimary {
-			return nil
-		}
-	}
-
-	return fmt.Errorf("at least one field_mapping must have is_primary_identifier set to true")
 }
 
 // suppressEquivalentJSON suppresses diffs for JSON strings that are semantically equivalent

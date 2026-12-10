@@ -749,48 +749,6 @@ func TestExpandFieldMappings_NoPrimaryIdentifier(t *testing.T) {
 	}
 }
 
-func TestValidateFieldMappingsHavePrimaryIdentifier(t *testing.T) {
-	tests := []struct {
-		name      string
-		mappings  []interface{}
-		expectErr bool
-	}{
-		{
-			name: "one mapping with primary identifier",
-			mappings: []interface{}{
-				map[string]interface{}{"to": "Email", "is_primary_identifier": true},
-				map[string]interface{}{"to": "Name"},
-			},
-			expectErr: false,
-		},
-		{
-			name: "no mapping with primary identifier",
-			mappings: []interface{}{
-				map[string]interface{}{"to": "Email"},
-				map[string]interface{}{"to": "Name"},
-			},
-			expectErr: true,
-		},
-		{
-			name:      "no mappings at all is allowed (e.g. sync_all_properties)",
-			mappings:  []interface{}{},
-			expectErr: false,
-		},
-	}
-
-	for _, tt := range tests {
-		t.Run(tt.name, func(t *testing.T) {
-			err := validateFieldMappingsHavePrimaryIdentifier(tt.mappings)
-			if tt.expectErr && err == nil {
-				t.Error("expected an error, got nil")
-			}
-			if !tt.expectErr && err != nil {
-				t.Errorf("expected no error, got %v", err)
-			}
-		})
-	}
-}
-
 // ============================================================================
 // State Migration Tests
 // ============================================================================
