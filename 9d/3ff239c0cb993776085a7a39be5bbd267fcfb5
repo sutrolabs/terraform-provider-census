@@ -1,0 +1,21 @@
+CHANGELOG.md
+  s_01f674537798c2::t_47ebd1b288dec0 9
+Makefile
+  s_01f674537798c2::t_47ebd1b288dec0 2
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "9d3ff239c0cb993776085a7a39be5bbd267fcfb5",
+  "prompts": {},
+  "sessions": {
+    "s_01f674537798c2": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "c23291f7-6ceb-44b3-8ce7-7a4af55ba6f1",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "James Ah Yong <james.ahyong@fivetran.com>"
+    }
+  }
+}
