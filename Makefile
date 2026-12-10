@@ -1,5 +1,5 @@
 BINARY_NAME=terraform-provider-census
-VERSION=2.0.0
+VERSION=2.0.1
 BUILD_DIR=bin
 LDFLAGS=-ldflags "-X main.version=${VERSION}"
 
